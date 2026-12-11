@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style2.css">
+    <title>Document</title>
+</head>
+<body>
+  <div id="category">
+     <div id="all" class="nav">Destaques</div>
+     <div id="0" class="nav">Portas em ferro</div>
+  
+     <div id="1" class="nav">Coberturas clássicas</div>
+
+     <div id="2" class="nav">Escadas e corrimãos</div>
+
+     <div id="3" class="nav">Treliças</div>
+
+     <div id="4" class="nav" >Gazebos</div>
+  
+     <div id="5" class="nav">Portões</div>
+     </div>
+     <div id="files">
+  <%-include('galery.ejs', {files:files})%>
+    </div>
+  <input type="file" name="img" id="img" accept="image/*" multiple>
+  <button class="troca">reposicionar</button>
+   <button class="pos">escolher posição</button>
+   <script src="/controller.js"></script> 
+   <script src="/dynamics2.js"></script>
+
+</body>
+</html>
