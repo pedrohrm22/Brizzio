@@ -1,0 +1,19 @@
+body{
+    display: flex;
+    flex-wrap: wrap;
+    gap:50px
+}
+.imgTop1{
+    margin: 0;
+    padding: 0;
+    width: 200px;
+    height: 200px;
+}
+#seta1{
+ margin: 0;
+    padding: 0;
+}
+#seta2{
+ margin: 0;
+    padding: 0;
+}

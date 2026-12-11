@@ -1,0 +1,16 @@
+body{
+    position: relative;
+    overflow-x: hidden;
+}
+#category{
+    display: flex;
+    flex-wrap: wrap;
+    gap:50px
+}
+.nav{
+    background-color: black;
+    color: white;
+    font-family:'Inter', sans-serif;
+    border-radius: 999px;
+    padding: 10px;
+}
