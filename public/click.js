@@ -21,6 +21,7 @@ let pointXratio
 let pointYratio
 let referenceX
 let referenceY
+console.log(imgs)
 imgs.forEach(e => {
 e.addEventListener("click", (ev) =>{
 if(!clicked){
@@ -37,6 +38,7 @@ console.log(currentIndex)
 }
 })
 })
+
 document.addEventListener("pointerdown",(e) => {
 if(clicked){
 document.body.setPointerCapture(e.pointerId)
@@ -44,19 +46,13 @@ pointers.set(e.pointerId, {
     x: e.clientX,
     y: e.clientY
 })
+console.log(currentIndex)
 const pts = [...pointers.keys()]
+if(pts.length>2){
 p1 = pointers.get(pts[0])
 p2 = pointers.get(pts[1])
 H = Math.hypot(p1.x - p2.x, p1.y - p2.y)
-let rect = imgs[currentIndex].getBoundingClientRect()
-down = true
-posx = e.clientX
-fixedposx = posx 
-posy = rect.top
-width = rect.width
-left = rect.left
-height = rect.height
-time = Date.now()/1000
+
 if(p1.x>=p2.x){
 referenceX = p2.x
 } else{
@@ -71,6 +67,17 @@ referenceY = p1.y
 pointXratio = (Math.abs(p1.x-p2.x)+referenceX)/width
 pointYratio = (Math.abs(p1.y-p2.y)+referenceY)/height
 }
+let rect = imgs[currentIndex].getBoundingClientRect()
+down = true
+posx = e.clientX
+fixedposx = posx 
+posy = rect.top
+width = rect.width
+left = rect.left
+height = rect.height
+time = Date.now()/1000
+}
+
 })
 document.addEventListener("pointermove",(e) => {
 if(down){
@@ -87,7 +94,7 @@ imgs[currentIndex].style.height = height + (width - width*pointYratio*scale) + "
 imgs[currentIndex].style.left = width*(1-pointXratio)*scale + "px"
 imgs[currentIndex].style.top = width - width*(1-pointYratio)*scale + "px"
 
-}    
+}  
 let d = posx - e.clientX
 let timeVariation = Date.now()/1000 - time
 imgs[currentIndex].style.left = left -fixedposx +e.clientX + "px"
@@ -129,6 +136,7 @@ prevImg = false
 })
 document.addEventListener("pointerup",(e) => {
     console.log(prevImg)
+    if(clicked){
     if(nextImg && currentIndex !== imgs.length - 1){
 imgs[currentIndex+1].style.visibility = ""
 imgs[currentIndex+1].style.height = "80vh"
@@ -168,4 +176,6 @@ imgs[currentIndex-1].style.visibility = "hidden"
 prevImg = false    
 nextImg = false
 down = false
+    }
 })
+    
