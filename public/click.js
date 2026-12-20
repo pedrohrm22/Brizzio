@@ -64,8 +64,8 @@ referenceY = p2.y
 referenceY = p1.y
 }
 
-pointXratio = (Math.abs(p1.x-p2.x)+referenceX)/width
-pointYratio = (Math.abs(p1.y-p2.y)+referenceY)/height
+pointXratio = ((Math.abs(p1.x-p2.x)/2)+referenceX)/width
+pointYratio = ((Math.abs(p1.y-p2.y)/2)+referenceY)/height
 }
 let rect = imgs[currentIndex].getBoundingClientRect()
 down = true
