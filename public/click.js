@@ -48,7 +48,7 @@ pointers.set(e.pointerId, {
 })
 console.log(currentIndex)
 const pts = [...pointers.keys()]
-if(pts.length>2){
+if(pts.length>=2){
 p1 = pointers.get(pts[0])
 p2 = pointers.get(pts[1])
 H = Math.hypot(p1.x - p2.x, p1.y - p2.y)
