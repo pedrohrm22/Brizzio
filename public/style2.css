@@ -1,6 +1,7 @@
 body{
     position: relative;
     overflow-x: hidden;
+    touch-action: none;
 }
 #category{
     display: flex;
