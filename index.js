@@ -28,7 +28,7 @@ cookie:{
     maxAge: 1000*60*60*24*30
 }
 }))
-mongoose.connect("mongodb://127.0.0.1:27017/Brizzio")
+mongoose.connect("mongodb+srv://pedrohenriquemagalhaes3244_db_user:MLPD31415pi@cluster0.y0ib7sf.mongodb.net/Brizzio")
 const schema = new mongoose.Schema({
 url:String,
 position: Number,
