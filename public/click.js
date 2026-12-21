@@ -41,7 +41,6 @@ console.log(currentIndex)
 
 document.addEventListener("pointerdown",(e) => {
 if(clicked){
-document.body.setPointerCapture(e.pointerId)
 pointers.set(e.pointerId, {
     x: e.clientX,
     y: e.clientY
@@ -85,6 +84,8 @@ if(pointers.size === 2){
     x: e.clientX,
     y: e.clientY
 })
+p1 = pointers.get(pts[0])
+p2 = pointers.get(pts[1])
 Hs = Math.hypot(p1.x - p2.x, p1.y - p2.y)   
 scale = Hs/H
 
