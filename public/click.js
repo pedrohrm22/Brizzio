@@ -12,8 +12,6 @@ let width
 let height
 let left
 let pointers = new Map()
-let p1
-let p2
 let H
 let Hs
 let scale
@@ -47,8 +45,7 @@ pointers.set(e.pointerId, {
 })
 console.log(currentIndex)
 if(pointers.size>=2){
-p1 = pointers.get(pts[0])
-p2 = pointers.get(pts[1])
+let [p1,p2] = pointers.values()
 H = Math.hypot(p1.x - p2.x, p1.y - p2.y)
 
 if(p1.x>=p2.x){
@@ -84,8 +81,7 @@ if(pointers.size === 2){
     x: e.clientX,
     y: e.clientY
 })
-p1 = pointers.get(pts[0])
-p2 = pointers.get(pts[1])
+let [p1,p2] = pointers.values()
 Hs = Math.hypot(p1.x - p2.x, p1.y - p2.y)   
 scale = Hs/H
 
