@@ -19,6 +19,8 @@ let pointXratio
 let pointYratio
 let referenceX
 let referenceY
+let discountX
+let discountY
 console.log(imgs)
 imgs.forEach(e => {
 e.addEventListener("click", (ev) =>{
@@ -58,9 +60,10 @@ referenceY = p2.y
 } else{
 referenceY = p1.y
 }
-
-pointXratio = ((Math.abs(p1.x-p2.x)/2)+referenceX)/width
-pointYratio = ((Math.abs(p1.y-p2.y)/2)+referenceY)/height
+discountX= ((Math.abs(p1.x-p2.x)/2)+referenceX)
+discountY=  ((Math.abs(p1.y-p2.y)/2)+referenceY)
+pointXratio = discountX/width
+pointYratio = discountY/height
 }
 let rect = imgs[currentIndex].getBoundingClientRect()
 down = true
@@ -86,9 +89,9 @@ Hs = Math.hypot(p1.x - p2.x, p1.y - p2.y)
 scale = Hs/H
 
 imgs[currentIndex].style.width = width*pointXratio*scale + "px"
-imgs[currentIndex].style.height = height + (width - width*pointYratio*scale) + "px"
-imgs[currentIndex].style.left = width*(1-pointXratio)*scale + "px"
-imgs[currentIndex].style.top = width - width*(1-pointYratio)*scale + "px"
+imgs[currentIndex].style.height = height*pointYratio*scale + "px"
+imgs[currentIndex].style.left = discountX - width*(1-pointXratio)*scale + "px"
+imgs[currentIndex].style.top = discountY - height*(1-pointYratio)*scale + "px"
 
 } else{
 let d = posx - e.clientX
