@@ -47,8 +47,8 @@ pointers.set(e.pointerId, {
     y: e.clientY
 })
 console.log(currentIndex)
-const pts = [...pointers.keys()]
-if(pts.length>=2){
+pointers = [...pointers.keys()]
+if(pointers.size>=2){
 p1 = pointers.get(pts[0])
 p2 = pointers.get(pts[1])
 H = Math.hypot(p1.x - p2.x, p1.y - p2.y)
@@ -94,7 +94,7 @@ imgs[currentIndex].style.height = height + (width - width*pointYratio*scale) + "
 imgs[currentIndex].style.left = width*(1-pointXratio)*scale + "px"
 imgs[currentIndex].style.top = width - width*(1-pointYratio)*scale + "px"
 
-}  
+} else{
 let d = posx - e.clientX
 let timeVariation = Date.now()/1000 - time
 imgs[currentIndex].style.left = left -fixedposx +e.clientX + "px"
@@ -130,6 +130,7 @@ nextImg = false
 prevImg = true
 } else{
 prevImg = false
+}
 }
 }
 }
