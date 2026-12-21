@@ -47,7 +47,6 @@ pointers.set(e.pointerId, {
     y: e.clientY
 })
 console.log(currentIndex)
-pointers = [...pointers.keys()]
 if(pointers.size>=2){
 p1 = pointers.get(pts[0])
 p2 = pointers.get(pts[1])
