@@ -90,8 +90,10 @@ scale = Hs/H
 
 imgs[currentIndex].style.width = width*(pointXratio*scale+1)+ "px"
 imgs[currentIndex].style.height = height*(pointYratio*scale+1) + "px"
+/*
 imgs[currentIndex].style.left = discountX - width*((1-pointXratio)*scale+1) + "px"
 imgs[currentIndex].style.top = discountY - height*((1-pointYratio)*scale+1) + "px"
+*/
 
 } else{
 let d = posx - e.clientX
