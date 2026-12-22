@@ -88,8 +88,8 @@ let [p1,p2] = pointers.values()
 Hs = Math.hypot(p1.x - p2.x, p1.y - p2.y)   
 scale = Hs/H
 
-imgs[currentIndex].style.width = 2*width*((1-pointXratio)*scale+1)+ "px"
-imgs[currentIndex].style.height = 2*height*((1-pointYratio)*scale+1) + "px"
+imgs[currentIndex].style.width =discountX - width*(pointXratio)*scale+1 + 2*width*((1-pointXratio)*scale+1)+ "px"
+imgs[currentIndex].style.height = discountY - height*(pointYratio)*scale+1 + 2*height*((1-pointYratio)*scale+1) + "px"
 
 imgs[currentIndex].style.left = discountX - width*(pointXratio)*scale+1 + "px"
 imgs[currentIndex].style.top = discountY - height*(pointYratio)*scale+1 + "px"
