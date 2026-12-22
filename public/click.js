@@ -27,7 +27,7 @@ e.addEventListener("click", (ev) =>{
 if(!clicked){
 e.style.position = "fixed" 
 e.style.height = "80vh"
-e.style.width = "80vh"
+e.style.width = "95vw"
 e.style.top = "50%"
 e.style.left = "50%"
 e.style.transform = "translate(-50%,-50%)"
@@ -62,8 +62,8 @@ referenceY = p1.y
 }
 discountX= ((Math.abs(p1.x-p2.x)/2)+referenceX)
 discountY=  ((Math.abs(p1.y-p2.y)/2)+referenceY)
-pointXratio = discountX/width
-pointYratio = discountY/height
+pointXratio = discountX/window.innerWidth
+pointYratio = discountY/window.innerHeight
 }
 let rect = imgs[currentIndex].getBoundingClientRect()
 down = true
