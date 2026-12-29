@@ -21,6 +21,7 @@ let referenceX
 let referenceY
 let discountX
 let discountY
+let width1
 console.log(imgs)
 imgs.forEach(e => {
 e.addEventListener("click", (ev) =>{
@@ -31,6 +32,7 @@ e.style.width = "95vw"
 e.style.top = "50%"
 e.style.left = "50%"
 e.style.transform = "translate(-50%,-50%)"
+width1 = e.offsetWidth
 clicked = true
 const elements = Array.from(imgs)
 currentIndex = elements.indexOf(ev.target)
@@ -88,10 +90,10 @@ let [p1,p2] = pointers.values()
 Hs = Math.hypot(p1.x - p2.x, p1.y - p2.y)   
 scale = Hs/H
 
-imgs[currentIndex].style.width = 2*(width*scale - width)+ width + "px"
-imgs[currentIndex].style.height = 2*(width*scale - width) + height+ "px"
-imgs[currentIndex].style.left = left - (width*scale - width)+ "px"
-imgs[currentIndex].style.top = posy - (width*scale - width) + "px"
+imgs[currentIndex].style.width = 2*(width1*scale - width1)+ width1 + "px"
+imgs[currentIndex].style.height = 2*(width1*scale - width1) + height+ "px"
+imgs[currentIndex].style.left =  - (width1*scale - width1)+ "px"
+imgs[currentIndex].style.top = - (width1*scale - width1) + "px"
 
 
 } else{
