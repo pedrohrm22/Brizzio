@@ -90,8 +90,8 @@ scale = Hs/H
 
 imgs[currentIndex].style.width = 2*(width*scale - width)+ width + "px"
 imgs[currentIndex].style.height = 2*(width*scale - width) + height+ "px"
-imgs[currentIndex].style.left = - (width*scale - width)+ "px"
-imgs[currentIndex].style.top = - (width*scale - width) + "px"
+imgs[currentIndex].style.left = left - (width*scale - width)+ "px"
+imgs[currentIndex].style.top = posy - (width*scale - width) + "px"
 
 
 } else{
