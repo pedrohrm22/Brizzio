@@ -88,7 +88,7 @@ if(pointers.size === 2){
 let [p1,p2] = pointers.values()
 Hs = Math.hypot(p1.x - p2.x, p1.y - p2.y)   
 scale = Hs/H
-
+imgs[currentIndex].style.transform = ""
 imgs[currentIndex].style.width = (Hs-H)*scale + width + "px"
 imgs[currentIndex].style.height =  (Hs-H)*scale+ height+ "px"
 imgs[currentIndex].style.left =  - (Hs-H)*scale+ "px"
